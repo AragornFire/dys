@@ -1,0 +1,478 @@
+Created by PLY version 3.11 (http://www.dabeaz.com/ply)
+
+Grammar
+
+Rule 0     S' -> sentence
+Rule 1     sentence -> expr
+Rule 2     expr -> INT LPAREN NUM RPAREN
+Rule 3     expr -> FLOAT LPAREN NUM RPAREN
+Rule 4     expr -> LIST LPAREN operlst RPAREN
+Rule 5     expr -> STRING LPAREN ANY RPAREN
+Rule 6     expr -> LAMBDA LPAREN LIST LPAREN operlst RPAREN COMMA expr RPAREN
+Rule 7     expr -> FUNC LPAREN operlst RPAREN
+Rule 8     expr -> vars
+Rule 9     operlst -> <empty>
+Rule 10    operlst -> expr
+Rule 11    operlst -> expr COMMA operlst
+Rule 12    vars -> VAR LPAREN operlst RPAREN
+
+Terminals, with rules where they appear
+
+ANY                  : 5
+COMMA                : 6 11
+FLOAT                : 3
+FUNC                 : 7
+INT                  : 2
+LAMBDA               : 6
+LIST                 : 4 6
+LPAREN               : 2 3 4 5 6 6 7 12
+NUM                  : 2 3
+RPAREN               : 2 3 4 5 6 6 7 12
+STRING               : 5
+VAR                  : 12
+error                : 
+
+Nonterminals, with rules where they appear
+
+expr                 : 1 6 10 11
+operlst              : 4 6 7 11 12
+sentence             : 0
+vars                 : 8
+
+Parsing method: LALR
+
+state 0
+
+    (0) S' -> . sentence
+    (1) sentence -> . expr
+    (2) expr -> . INT LPAREN NUM RPAREN
+    (3) expr -> . FLOAT LPAREN NUM RPAREN
+    (4) expr -> . LIST LPAREN operlst RPAREN
+    (5) expr -> . STRING LPAREN ANY RPAREN
+    (6) expr -> . LAMBDA LPAREN LIST LPAREN operlst RPAREN COMMA expr RPAREN
+    (7) expr -> . FUNC LPAREN operlst RPAREN
+    (8) expr -> . vars
+    (12) vars -> . VAR LPAREN operlst RPAREN
+
+    INT             shift and go to state 3
+    FLOAT           shift and go to state 4
+    LIST            shift and go to state 5
+    STRING          shift and go to state 6
+    LAMBDA          shift and go to state 7
+    FUNC            shift and go to state 8
+    VAR             shift and go to state 10
+
+    sentence                       shift and go to state 1
+    expr                           shift and go to state 2
+    vars                           shift and go to state 9
+
+state 1
+
+    (0) S' -> sentence .
+
+
+
+state 2
+
+    (1) sentence -> expr .
+
+    $end            reduce using rule 1 (sentence -> expr .)
+
+
+state 3
+
+    (2) expr -> INT . LPAREN NUM RPAREN
+
+    LPAREN          shift and go to state 11
+
+
+state 4
+
+    (3) expr -> FLOAT . LPAREN NUM RPAREN
+
+    LPAREN          shift and go to state 12
+
+
+state 5
+
+    (4) expr -> LIST . LPAREN operlst RPAREN
+
+    LPAREN          shift and go to state 13
+
+
+state 6
+
+    (5) expr -> STRING . LPAREN ANY RPAREN
+
+    LPAREN          shift and go to state 14
+
+
+state 7
+
+    (6) expr -> LAMBDA . LPAREN LIST LPAREN operlst RPAREN COMMA expr RPAREN
+
+    LPAREN          shift and go to state 15
+
+
+state 8
+
+    (7) expr -> FUNC . LPAREN operlst RPAREN
+
+    LPAREN          shift and go to state 16
+
+
+state 9
+
+    (8) expr -> vars .
+
+    $end            reduce using rule 8 (expr -> vars .)
+    COMMA           reduce using rule 8 (expr -> vars .)
+    RPAREN          reduce using rule 8 (expr -> vars .)
+
+
+state 10
+
+    (12) vars -> VAR . LPAREN operlst RPAREN
+
+    LPAREN          shift and go to state 17
+
+
+state 11
+
+    (2) expr -> INT LPAREN . NUM RPAREN
+
+    NUM             shift and go to state 18
+
+
+state 12
+
+    (3) expr -> FLOAT LPAREN . NUM RPAREN
+
+    NUM             shift and go to state 19
+
+
+state 13
+
+    (4) expr -> LIST LPAREN . operlst RPAREN
+    (9) operlst -> .
+    (10) operlst -> . expr
+    (11) operlst -> . expr COMMA operlst
+    (2) expr -> . INT LPAREN NUM RPAREN
+    (3) expr -> . FLOAT LPAREN NUM RPAREN
+    (4) expr -> . LIST LPAREN operlst RPAREN
+    (5) expr -> . STRING LPAREN ANY RPAREN
+    (6) expr -> . LAMBDA LPAREN LIST LPAREN operlst RPAREN COMMA expr RPAREN
+    (7) expr -> . FUNC LPAREN operlst RPAREN
+    (8) expr -> . vars
+    (12) vars -> . VAR LPAREN operlst RPAREN
+
+    RPAREN          reduce using rule 9 (operlst -> .)
+    INT             shift and go to state 3
+    FLOAT           shift and go to state 4
+    LIST            shift and go to state 5
+    STRING          shift and go to state 6
+    LAMBDA          shift and go to state 7
+    FUNC            shift and go to state 8
+    VAR             shift and go to state 10
+
+    operlst                        shift and go to state 20
+    expr                           shift and go to state 21
+    vars                           shift and go to state 9
+
+state 14
+
+    (5) expr -> STRING LPAREN . ANY RPAREN
+
+    ANY             shift and go to state 22
+
+
+state 15
+
+    (6) expr -> LAMBDA LPAREN . LIST LPAREN operlst RPAREN COMMA expr RPAREN
+
+    LIST            shift and go to state 23
+
+
+state 16
+
+    (7) expr -> FUNC LPAREN . operlst RPAREN
+    (9) operlst -> .
+    (10) operlst -> . expr
+    (11) operlst -> . expr COMMA operlst
+    (2) expr -> . INT LPAREN NUM RPAREN
+    (3) expr -> . FLOAT LPAREN NUM RPAREN
+    (4) expr -> . LIST LPAREN operlst RPAREN
+    (5) expr -> . STRING LPAREN ANY RPAREN
+    (6) expr -> . LAMBDA LPAREN LIST LPAREN operlst RPAREN COMMA expr RPAREN
+    (7) expr -> . FUNC LPAREN operlst RPAREN
+    (8) expr -> . vars
+    (12) vars -> . VAR LPAREN operlst RPAREN
+
+    RPAREN          reduce using rule 9 (operlst -> .)
+    INT             shift and go to state 3
+    FLOAT           shift and go to state 4
+    LIST            shift and go to state 5
+    STRING          shift and go to state 6
+    LAMBDA          shift and go to state 7
+    FUNC            shift and go to state 8
+    VAR             shift and go to state 10
+
+    operlst                        shift and go to state 24
+    expr                           shift and go to state 21
+    vars                           shift and go to state 9
+
+state 17
+
+    (12) vars -> VAR LPAREN . operlst RPAREN
+    (9) operlst -> .
+    (10) operlst -> . expr
+    (11) operlst -> . expr COMMA operlst
+    (2) expr -> . INT LPAREN NUM RPAREN
+    (3) expr -> . FLOAT LPAREN NUM RPAREN
+    (4) expr -> . LIST LPAREN operlst RPAREN
+    (5) expr -> . STRING LPAREN ANY RPAREN
+    (6) expr -> . LAMBDA LPAREN LIST LPAREN operlst RPAREN COMMA expr RPAREN
+    (7) expr -> . FUNC LPAREN operlst RPAREN
+    (8) expr -> . vars
+    (12) vars -> . VAR LPAREN operlst RPAREN
+
+    RPAREN          reduce using rule 9 (operlst -> .)
+    INT             shift and go to state 3
+    FLOAT           shift and go to state 4
+    LIST            shift and go to state 5
+    STRING          shift and go to state 6
+    LAMBDA          shift and go to state 7
+    FUNC            shift and go to state 8
+    VAR             shift and go to state 10
+
+    operlst                        shift and go to state 25
+    expr                           shift and go to state 21
+    vars                           shift and go to state 9
+
+state 18
+
+    (2) expr -> INT LPAREN NUM . RPAREN
+
+    RPAREN          shift and go to state 26
+
+
+state 19
+
+    (3) expr -> FLOAT LPAREN NUM . RPAREN
+
+    RPAREN          shift and go to state 27
+
+
+state 20
+
+    (4) expr -> LIST LPAREN operlst . RPAREN
+
+    RPAREN          shift and go to state 28
+
+
+state 21
+
+    (10) operlst -> expr .
+    (11) operlst -> expr . COMMA operlst
+
+    RPAREN          reduce using rule 10 (operlst -> expr .)
+    COMMA           shift and go to state 29
+
+
+state 22
+
+    (5) expr -> STRING LPAREN ANY . RPAREN
+
+    RPAREN          shift and go to state 30
+
+
+state 23
+
+    (6) expr -> LAMBDA LPAREN LIST . LPAREN operlst RPAREN COMMA expr RPAREN
+
+    LPAREN          shift and go to state 31
+
+
+state 24
+
+    (7) expr -> FUNC LPAREN operlst . RPAREN
+
+    RPAREN          shift and go to state 32
+
+
+state 25
+
+    (12) vars -> VAR LPAREN operlst . RPAREN
+
+    RPAREN          shift and go to state 33
+
+
+state 26
+
+    (2) expr -> INT LPAREN NUM RPAREN .
+
+    $end            reduce using rule 2 (expr -> INT LPAREN NUM RPAREN .)
+    COMMA           reduce using rule 2 (expr -> INT LPAREN NUM RPAREN .)
+    RPAREN          reduce using rule 2 (expr -> INT LPAREN NUM RPAREN .)
+
+
+state 27
+
+    (3) expr -> FLOAT LPAREN NUM RPAREN .
+
+    $end            reduce using rule 3 (expr -> FLOAT LPAREN NUM RPAREN .)
+    COMMA           reduce using rule 3 (expr -> FLOAT LPAREN NUM RPAREN .)
+    RPAREN          reduce using rule 3 (expr -> FLOAT LPAREN NUM RPAREN .)
+
+
+state 28
+
+    (4) expr -> LIST LPAREN operlst RPAREN .
+
+    $end            reduce using rule 4 (expr -> LIST LPAREN operlst RPAREN .)
+    COMMA           reduce using rule 4 (expr -> LIST LPAREN operlst RPAREN .)
+    RPAREN          reduce using rule 4 (expr -> LIST LPAREN operlst RPAREN .)
+
+
+state 29
+
+    (11) operlst -> expr COMMA . operlst
+    (9) operlst -> .
+    (10) operlst -> . expr
+    (11) operlst -> . expr COMMA operlst
+    (2) expr -> . INT LPAREN NUM RPAREN
+    (3) expr -> . FLOAT LPAREN NUM RPAREN
+    (4) expr -> . LIST LPAREN operlst RPAREN
+    (5) expr -> . STRING LPAREN ANY RPAREN
+    (6) expr -> . LAMBDA LPAREN LIST LPAREN operlst RPAREN COMMA expr RPAREN
+    (7) expr -> . FUNC LPAREN operlst RPAREN
+    (8) expr -> . vars
+    (12) vars -> . VAR LPAREN operlst RPAREN
+
+    RPAREN          reduce using rule 9 (operlst -> .)
+    INT             shift and go to state 3
+    FLOAT           shift and go to state 4
+    LIST            shift and go to state 5
+    STRING          shift and go to state 6
+    LAMBDA          shift and go to state 7
+    FUNC            shift and go to state 8
+    VAR             shift and go to state 10
+
+    expr                           shift and go to state 21
+    operlst                        shift and go to state 34
+    vars                           shift and go to state 9
+
+state 30
+
+    (5) expr -> STRING LPAREN ANY RPAREN .
+
+    $end            reduce using rule 5 (expr -> STRING LPAREN ANY RPAREN .)
+    COMMA           reduce using rule 5 (expr -> STRING LPAREN ANY RPAREN .)
+    RPAREN          reduce using rule 5 (expr -> STRING LPAREN ANY RPAREN .)
+
+
+state 31
+
+    (6) expr -> LAMBDA LPAREN LIST LPAREN . operlst RPAREN COMMA expr RPAREN
+    (9) operlst -> .
+    (10) operlst -> . expr
+    (11) operlst -> . expr COMMA operlst
+    (2) expr -> . INT LPAREN NUM RPAREN
+    (3) expr -> . FLOAT LPAREN NUM RPAREN
+    (4) expr -> . LIST LPAREN operlst RPAREN
+    (5) expr -> . STRING LPAREN ANY RPAREN
+    (6) expr -> . LAMBDA LPAREN LIST LPAREN operlst RPAREN COMMA expr RPAREN
+    (7) expr -> . FUNC LPAREN operlst RPAREN
+    (8) expr -> . vars
+    (12) vars -> . VAR LPAREN operlst RPAREN
+
+    RPAREN          reduce using rule 9 (operlst -> .)
+    INT             shift and go to state 3
+    FLOAT           shift and go to state 4
+    LIST            shift and go to state 5
+    STRING          shift and go to state 6
+    LAMBDA          shift and go to state 7
+    FUNC            shift and go to state 8
+    VAR             shift and go to state 10
+
+    operlst                        shift and go to state 35
+    expr                           shift and go to state 21
+    vars                           shift and go to state 9
+
+state 32
+
+    (7) expr -> FUNC LPAREN operlst RPAREN .
+
+    $end            reduce using rule 7 (expr -> FUNC LPAREN operlst RPAREN .)
+    COMMA           reduce using rule 7 (expr -> FUNC LPAREN operlst RPAREN .)
+    RPAREN          reduce using rule 7 (expr -> FUNC LPAREN operlst RPAREN .)
+
+
+state 33
+
+    (12) vars -> VAR LPAREN operlst RPAREN .
+
+    $end            reduce using rule 12 (vars -> VAR LPAREN operlst RPAREN .)
+    COMMA           reduce using rule 12 (vars -> VAR LPAREN operlst RPAREN .)
+    RPAREN          reduce using rule 12 (vars -> VAR LPAREN operlst RPAREN .)
+
+
+state 34
+
+    (11) operlst -> expr COMMA operlst .
+
+    RPAREN          reduce using rule 11 (operlst -> expr COMMA operlst .)
+
+
+state 35
+
+    (6) expr -> LAMBDA LPAREN LIST LPAREN operlst . RPAREN COMMA expr RPAREN
+
+    RPAREN          shift and go to state 36
+
+
+state 36
+
+    (6) expr -> LAMBDA LPAREN LIST LPAREN operlst RPAREN . COMMA expr RPAREN
+
+    COMMA           shift and go to state 37
+
+
+state 37
+
+    (6) expr -> LAMBDA LPAREN LIST LPAREN operlst RPAREN COMMA . expr RPAREN
+    (2) expr -> . INT LPAREN NUM RPAREN
+    (3) expr -> . FLOAT LPAREN NUM RPAREN
+    (4) expr -> . LIST LPAREN operlst RPAREN
+    (5) expr -> . STRING LPAREN ANY RPAREN
+    (6) expr -> . LAMBDA LPAREN LIST LPAREN operlst RPAREN COMMA expr RPAREN
+    (7) expr -> . FUNC LPAREN operlst RPAREN
+    (8) expr -> . vars
+    (12) vars -> . VAR LPAREN operlst RPAREN
+
+    INT             shift and go to state 3
+    FLOAT           shift and go to state 4
+    LIST            shift and go to state 5
+    STRING          shift and go to state 6
+    LAMBDA          shift and go to state 7
+    FUNC            shift and go to state 8
+    VAR             shift and go to state 10
+
+    expr                           shift and go to state 38
+    vars                           shift and go to state 9
+
+state 38
+
+    (6) expr -> LAMBDA LPAREN LIST LPAREN operlst RPAREN COMMA expr . RPAREN
+
+    RPAREN          shift and go to state 39
+
+
+state 39
+
+    (6) expr -> LAMBDA LPAREN LIST LPAREN operlst RPAREN COMMA expr RPAREN .
+
+    $end            reduce using rule 6 (expr -> LAMBDA LPAREN LIST LPAREN operlst RPAREN COMMA expr RPAREN .)
+    COMMA           reduce using rule 6 (expr -> LAMBDA LPAREN LIST LPAREN operlst RPAREN COMMA expr RPAREN .)
+    RPAREN          reduce using rule 6 (expr -> LAMBDA LPAREN LIST LPAREN operlst RPAREN COMMA expr RPAREN .)
+

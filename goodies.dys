@@ -1,0 +1,1 @@
+set(DELAY(), lambda(list(VAL()),lambda(list(),VAL())))
